@@ -83,7 +83,23 @@ web04/
    git clone https://github.com/tu-usuario/ballet-ucb-landing.html.git
    ```
 2. Abre el archivo `index.html` en cualquier navegador web moderno (Chrome, Edge, Firefox, Safari).
-3. No requiere compiladores, Node.js ni servidor web especial (funciona localmente mediante protocolo `file://` o mediante servidor de desarrollo).
+3. Si deseas probar la navegación completa y el estilo responsive del menú, usa un servidor local como:
+   ```bash
+   python -m http.server 8000
+   ```
+   Luego accede a `http://localhost:8000`.
+4. No requiere compiladores ni dependencias adicionales; funciona con HTML5, CSS3 y JavaScript vanilla.
+
+---
+
+## 📱 Menú Responsive y Accesibilidad
+
+El sitio incorpora un menú principal adaptable para pantallas pequeñas:
+
+- La barra de navegación conserva el layout horizontal en escritorio.
+- En dispositivos móviles, se muestra un botón tipo hamburguesa con estado accesible (`aria-expanded`).
+- El listado de enlaces se despliega y colapsa sin perder la estructura semántica del `nav`.
+- El diseño mantiene coherencia visual con la identidad del Ballet UCB y conserva el marcado de página activa.
 
 ---
 

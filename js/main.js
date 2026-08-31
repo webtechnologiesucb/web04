@@ -39,7 +39,33 @@ document.addEventListener('DOMContentLoaded', () => {
     localStorage.setItem('ballet_theme', theme);
   }
 
-  // 2. INICIALIZACIÓN DEL CARRUSEL DE IMÁGENES (LANDING PAGE)
+  // 2. MENÚ RESPONSIVE PARA DISPOSITIVOS MÓVILES
+  const header = document.querySelector('header[role="banner"]');
+  const nav = document.querySelector('nav[aria-label="Navegación principal del sitio"]');
+
+  if (header && nav) {
+    let navToggleButton = header.querySelector('.nav-toggle');
+
+    if (!navToggleButton) {
+      navToggleButton = document.createElement('button');
+      navToggleButton.type = 'button';
+      navToggleButton.className = 'nav-toggle';
+      navToggleButton.setAttribute('aria-expanded', 'false');
+      navToggleButton.setAttribute('aria-controls', 'main-navigation');
+      navToggleButton.setAttribute('aria-label', 'Abrir menú de navegación');
+      navToggleButton.innerHTML = '<span></span><span></span><span></span>';
+      nav.setAttribute('id', 'main-navigation');
+      header.insertBefore(navToggleButton, nav);
+    }
+
+    navToggleButton.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('is-open');
+      navToggleButton.setAttribute('aria-expanded', String(isOpen));
+      navToggleButton.setAttribute('aria-label', isOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    });
+  }
+
+  // 3. INICIALIZACIÓN DEL CARRUSEL DE IMÁGENES (LANDING PAGE)
   const carouselContainer = document.getElementById('ballet-carousel');
   if (carouselContainer && typeof window.BalletCarousel === 'function') {
     // Instanciar el carrusel con intervalo de 4.5 segundos por diapositiva
@@ -50,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
     console.log('[Main.js] Carrusel de imágenes inicializado exitosamente.');
   }
 
-  // 3. ACTUALIZACIÓN EN VIVO DEL INPUT RANGE (FLEXIBILIDAD EN AUDICIONES)
+  // 4. ACTUALIZACIÓN EN VIVO DEL INPUT RANGE (FLEXIBILIDAD EN AUDICIONES)
   const rangeInput = document.getElementById('flexibilidad');
   const rangeLabel = document.getElementById('flexibilidad-label');
 
@@ -74,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateRangeOutput();
   }
 
-  // 4. MANEJO NATIVO DE DIÁLOGO (<dialog>)
+  // 5. MANEJO NATIVO DE DIÁLOGO (<dialog>)
   const dialogModal = document.querySelector('dialog');
   if (dialogModal) {
     dialogModal.addEventListener('click', (event) => {
